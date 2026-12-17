@@ -285,185 +285,53 @@ Enter a natural language query about Singapore's HDB apartment resale transactio
 
 Claude can select the appropriate MCP tool, generate the required parameters and execute the Python function.
 
-## 6. Example Queries
+## 6. Example Queries and Execution Results
 
 The following five examples demonstrate different capabilities of the Singapore HDB Real Estate MCP Agent, from basic tool discovery to advanced real estate analysis and currency conversion.
 
-The corresponding reported execution results are presented in Section 7.
+Each example includes:
 
-### Example 1 – MCP Tool Discovery
+- Original user query.
+- Expected or reported MCP tool arguments.
+- Execution information.
+- Claude Desktop response.
+- Returned transaction data.
+- Execution result analysis.
+- Demonstrated technical capabilities.
 
-**User prompt:**
+All five examples are based on reported results from 17 December 2026.
+
+Examples 1–4 were performed without web search. Example 5 additionally used external exchange rate information.
+
+According to the reported MCP tool output, the real estate transaction data was retrieved from Singapore's official Government Datastore API.
+
+The results are historical and have not been independently validated against the original government transaction records.
+
+---
+
+### 6.1. Example 1 – MCP Tool Discovery
+
+#### Objective
+
+Verify that Claude Desktop can discover the registered MCP tool and recognize its required and optional parameters.
+
+#### User Query
 
 > List all available tools from my real-estate MCP server and explain their parameters.
 
-**Expected tool:**
+#### Expected Tool
 
 ```text
 get_live_singapore_hdb_prices
 ```
 
-**Expected parameters:**
+#### Expected Parameters
 
 | Parameter | Type | Default | Required |
 |---|---|---|---|
 | town | String | None | Yes |
 | flat_type | String | 4 ROOM | No |
 | limit | Integer | 5 | No |
-
-This example verifies that Claude Desktop can discover the registered MCP tool and recognize its parameters.
-
-### Example 2 – Basic Real Estate Data Retrieval
-
-**User prompt:**
-
-> Show me the latest 10 four-room HDB resale transactions in Tampines, Singapore, using my real-estate MCP tool. Do not use web search.
-
-**Expected MCP tool arguments:**
-
-```json
-{
-    "town": "TAMPINES",
-    "flat_type": "4 ROOM",
-    "limit": 10
-}
-```
-
-**Expected functionality:**
-
-- Retrieve up to 10 recent resale transactions.
-- Display apartment prices and floor areas.
-- Display transaction months and addresses.
-- Calculate the average price per square meter.
-
-### Example 3 – Default Parameter Handling
-
-**User prompt:**
-
-> Call my real-estate MCP tool with Punggol as the town. Use the default values for the other parameters.
-
-**Expected MCP tool arguments:**
-
-```json
-{
-    "town": "PUNGGOL"
-}
-```
-
-The Python function applies the following default values:
-
-```python
-town = "PUNGGOL"
-flat_type = "4 ROOM"
-limit = 5
-```
-
-This demonstrates how FastMCP and Python handle optional function parameters.
-
-Claude may alternatively include the default values explicitly in its tool call.
-
-### Example 4 – Property Price Comparison Between Two Towns
-
-**User prompt:**
-
-> Compare the average price per square meter of four-room HDB apartments in Punggol and Tampines, Singapore.
->
-> Use the latest 50 transactions from each town.
->
-> Use my real-estate MCP tool instead of web search.
-
-**Expected first MCP tool call:**
-
-```json
-{
-    "town": "PUNGGOL",
-    "flat_type": "4 ROOM",
-    "limit": 50
-}
-```
-
-**Expected second MCP tool call:**
-
-```json
-{
-    "town": "TAMPINES",
-    "flat_type": "4 ROOM",
-    "limit": 50
-}
-```
-
-**Expected functionality:**
-
-- Execute the MCP tool separately for both towns.
-- Retrieve up to 100 transactions in total.
-- Compare average prices per square meter.
-- Calculate absolute and percentage price differences.
-- Explain the differences between the two property markets.
-
-### Example 5 – Advanced Real Estate Analysis and Currency Conversion
-
-**User prompt:**
-
-> Call my real-estate MCP tool (get_live_singapore_hdb_prices) right now. Don't reuse any earlier results in this chat.
->
-> Fetch 4-room flats for Punggol and Tampines with limit 50. Calculate the average, median and range in SGD, convert to EUR with today's SGD/EUR rate, and show the exact date and time (UTC and Singapore) of the fetch.
-
-**Expected first MCP tool call:**
-
-```json
-{
-    "town": "PUNGGOL",
-    "flat_type": "4 ROOM",
-    "limit": 50
-}
-```
-
-**Expected second MCP tool call:**
-
-```json
-{
-    "town": "TAMPINES",
-    "flat_type": "4 ROOM",
-    "limit": 50
-}
-```
-
-**Expected functionality:**
-
-- Execute fresh MCP tool calls without reusing earlier results.
-- Retrieve the latest available recorded transactions.
-- Calculate average apartment prices.
-- Calculate median apartment prices.
-- Determine minimum and maximum apartment prices.
-- Calculate average prices per square meter.
-- Retrieve a current SGD/EUR exchange rate from an external source.
-- Convert Singapore Dollar prices into Euros.
-- Report the approximate execution time in UTC and Singapore time.
-- Generate a comparative real estate market analysis.
-
-The exact API fetch timestamp is not currently returned by the Python MCP server. Claude can report an approximate execution time if reliable time information is available.
-
-Exchange rate retrieval requires access to an additional external information source.
-
-## 7. Example Execution Results
-
-The following examples demonstrate the execution of the Singapore HDB Real Estate MCP Agent through Claude Desktop.
-
-All five examples are based on reported results from 17 December 2026.
-
-Examples 1–4 were performed without web search. Example 5 additionally used external exchange rate information.
-
-The real estate transaction data was retrieved from Singapore's official Government Datastore API, according to the reported MCP tool output.
-
-The results are historical and have not been independently validated against the original government transaction records.
-
----
-
-### 7.1. Example 1 – MCP Tool Discovery
-
-#### User Query
-
-> List all available tools from my real-estate MCP server and explain their parameters.
 
 #### Execution Information
 
@@ -475,19 +343,19 @@ The results are historical and have not been independently validated against the
 | Web search | No |
 | Identified tools | 1 |
 
-#### Claude Desktop Response
+#### Actual Claude Desktop Response
 
 The server exposes one tool, `get_live_singapore_hdb_prices`.
 
-Its description says it queries actual resale transactions from Singapore's official government database and calculates the average price per square meter in SGD.
-
-#### Discovered Tool Parameters
+Its description says it queries actual resale transactions from Singapore's official government database and calculates the average price per square metre in SGD.
 
 | Parameter | Type | Default | Required | Meaning |
 |---|---|---|---|---|
-| town | String | None | Yes | Town to search, e.g. PUNGGOL, TAMPINES, BISHAN, ANG MO KIO |
-| flat_type | String | 4 ROOM | No | Flat layout, e.g. 3 ROOM, 4 ROOM, 5 ROOM, EXECUTIVE |
-| limit | Integer | 5 | No | Number of recent transactions to analyze |
+| town | string | none | Yes | Town to search, e.g. PUNGGOL, TAMPINES, BISHAN, ANG MO KIO |
+| flat_type | string | 4 ROOM | No | Flat layout, e.g. 3 ROOM, 4 ROOM, 5 ROOM, EXECUTIVE |
+| limit | integer | 5 | No | Number of recent transactions to analyze |
+
+This matches the expected table exactly. I read the schema from the tool definition the chat loaded, not by asking the server to list its tools. The only thing I can't confirm is whether the server hides any other tools.
 
 #### Execution Result Analysis
 
@@ -518,11 +386,44 @@ Therefore, the result confirms that Claude had access to the expected tool defin
 
 ---
 
-### 7.2. Example 2 – Basic Real Estate Data Retrieval
+### 6.2. Example 2 – Basic Real Estate Data Retrieval
+
+#### Objective
+
+Retrieve recent property transactions from a specific town using a single MCP tool call.
 
 #### User Query
 
 > Show me the latest 10 four-room HDB resale transactions in Tampines, Singapore, using my real-estate MCP tool. Do not use web search.
+
+#### Expected and Reported MCP Tool Arguments
+
+```json
+{
+    "town": "TAMPINES",
+    "flat_type": "4 ROOM",
+    "limit": 10
+}
+```
+
+#### Expected Functionality
+
+- Retrieve up to 10 recent resale transactions.
+- Display apartment prices and floor areas.
+- Display transaction months and addresses.
+- Calculate the average price per square meter.
+
+#### Python Function Execution
+
+Conceptually, FastMCP executes the following function:
+
+```python
+result = await get_live_singapore_hdb_prices(
+    town="TAMPINES",
+    flat_type="4 ROOM",
+    limit=10
+)
+```
 
 #### Execution Information
 
@@ -538,29 +439,7 @@ Therefore, the result confirms that Claude had access to the expected tool defin
 | Data source | Singapore Government Datastore |
 | Web search | No |
 
-#### Generated MCP Tool Arguments
-
-```json
-{
-    "town": "TAMPINES",
-    "flat_type": "4 ROOM",
-    "limit": 10
-}
-```
-
-#### Python Function Execution
-
-Conceptually, FastMCP executes the following function:
-
-```python
-result = await get_live_singapore_hdb_prices(
-    town="TAMPINES",
-    flat_type="4 ROOM",
-    limit=10
-)
-```
-
-#### Claude Desktop Response
+#### Actual Claude Desktop Response
 
 I called the tool with `{"town": "TAMPINES", "flat_type": "4 ROOM", "limit": 10}`.
 
@@ -568,7 +447,7 @@ It analyzed 10 transactions and reported an **average of S$7,619 per sqm**.
 
 #### Retrieved Real Estate Transactions
 
-| Sold | Address | Floor | Size (sqm) | Price (SGD) | SGD/sqm |
+| Sold | Address | Floor | Size (sqm) | Price (SGD) | SGD per sqm |
 |---|---|---|---:|---:|---:|
 | Dec 2026 | Blk 134 Simei St 1 | 07–09 | 84 | 530,000 | 6,310 |
 | Dec 2026 | Blk 131 Simei St 1 | 04–06 | 104 | 650,888 | 6,259 |
@@ -618,27 +497,17 @@ The reported average should be reconciled with the individual transaction record
 
 ---
 
-### 7.3. Example 3 – Default Parameter Handling
+### 6.3. Example 3 – Default Parameter Handling
+
+#### Objective
+
+Demonstrate how the MCP server handles optional parameters and automatically applies default values.
 
 #### User Query
 
 > Call my real-estate MCP tool with Punggol as the town. Use the default values for the other parameters.
 
-#### Execution Information
-
-| Property | Value |
-|---|---|
-| Execution date | 17 December 2026 |
-| MCP server | real-estate |
-| Town | PUNGGOL |
-| Apartment type | 4 ROOM (default) |
-| Transaction limit | 5 (default) |
-| Returned transactions | 5 |
-| MCP tool calls | 1 |
-| Data source | Singapore Government Datastore |
-| Web search | No |
-
-#### Generated MCP Tool Arguments
+#### Expected and Reported MCP Tool Arguments
 
 ```json
 {
@@ -646,9 +515,15 @@ The reported average should be reconciled with the individual transaction record
 }
 ```
 
-Only the required `town` parameter was explicitly provided.
+Only the required `town` parameter is explicitly provided.
 
-The Python function automatically applied the default values for the remaining parameters.
+#### Expected Functionality
+
+- Identify the required town parameter.
+- Apply the default apartment type.
+- Apply the default transaction limit.
+- Retrieve five four-room apartment transactions.
+- Calculate the average price per square meter.
 
 #### Effective Python Function Parameters
 
@@ -676,7 +551,23 @@ result = await get_live_singapore_hdb_prices(
 )
 ```
 
-#### Claude Desktop Response
+Claude may alternatively include the default values explicitly in its tool call.
+
+#### Execution Information
+
+| Property | Value |
+|---|---|
+| Execution date | 17 December 2026 |
+| MCP server | real-estate |
+| Town | PUNGGOL |
+| Apartment type | 4 ROOM (default) |
+| Transaction limit | 5 (default) |
+| Returned transactions | 5 |
+| MCP tool calls | 1 |
+| Data source | Singapore Government Datastore |
+| Web search | No |
+
+#### Actual Claude Desktop Response
 
 I called the tool with only `{"town": "PUNGGOL"}`.
 
@@ -686,7 +577,7 @@ It reported an **average of S$6,778 per sqm**.
 
 #### Retrieved Real Estate Transactions
 
-| Sold | Address | Floor | Size (sqm) | Price (SGD) | SGD/sqm |
+| Sold | Address | Floor | Size (sqm) | Price (SGD) | SGD per sqm |
 |---|---|---|---:|---:|---:|
 | Dec 2026 | Blk 683A Edgedale Plains | 13–15 | 93 | 721,800 | 7,761 |
 | Dec 2026 | Blk 121B Edgedale Plains | 04–06 | 93 | 585,000 | 6,290 |
@@ -729,7 +620,11 @@ The numerical result should be reconciled with the individual transaction record
 
 ---
 
-### 7.4. Example 4 – Property Price Comparison Between Two Towns
+### 6.4. Example 4 – Property Price Comparison Between Two Towns
+
+#### Objective
+
+Demonstrate multiple MCP tool calls, AI orchestration and comparative real estate market analysis.
 
 #### User Query
 
@@ -739,22 +634,7 @@ The numerical result should be reconciled with the individual transaction record
 >
 > Use my real-estate MCP tool instead of web search.
 
-#### Execution Information
-
-| Property | Value |
-|---|---|
-| Execution date | 17 December 2026 |
-| MCP server | real-estate |
-| Towns | PUNGGOL, TAMPINES |
-| Apartment type | 4 ROOM |
-| Transactions per town | 50 |
-| Total transactions | 100 |
-| MCP tool calls | 2 |
-| Transaction period | November–December 2026 |
-| Data source | Singapore Government Datastore |
-| Web search | No |
-
-#### First MCP Tool Call
+#### Expected and Reported First MCP Tool Call
 
 ```json
 {
@@ -764,7 +644,7 @@ The numerical result should be reconciled with the individual transaction record
 }
 ```
 
-#### Second MCP Tool Call
+#### Expected and Reported Second MCP Tool Call
 
 ```json
 {
@@ -773,6 +653,14 @@ The numerical result should be reconciled with the individual transaction record
     "limit": 50
 }
 ```
+
+#### Expected Functionality
+
+- Execute the MCP tool separately for both towns.
+- Retrieve up to 100 transactions in total.
+- Compare average prices per square meter.
+- Calculate absolute and percentage price differences.
+- Explain the differences between the two property markets.
 
 #### Python Function Execution
 
@@ -792,7 +680,22 @@ tampines_result = await get_live_singapore_hdb_prices(
 )
 ```
 
-#### Claude Desktop Response
+#### Execution Information
+
+| Property | Value |
+|---|---|
+| Execution date | 17 December 2026 |
+| MCP server | real-estate |
+| Towns | PUNGGOL, TAMPINES |
+| Apartment type | 4 ROOM |
+| Transactions per town | 50 |
+| Total transactions | 100 |
+| MCP tool calls | 2 |
+| Transaction period | November–December 2026 |
+| Data source | Singapore Government Datastore |
+| Web search | No |
+
+#### Actual Claude Desktop Response
 
 I made two separate calls, one for each town, each with `{"flat_type": "4 ROOM", "limit": 50}`.
 
@@ -803,9 +706,9 @@ Together they returned 100 transactions, mostly from December 2026 plus a few fr
 | Metric | Punggol | Tampines |
 |---|---:|---:|
 | Analyzed transactions | 50 | 50 |
-| Average price per sqm | SGD 7,272 | SGD 7,053 |
-| Average total apartment price | SGD 678,347 | SGD 692,209 |
-| Apartment size range | 91–96 sqm | 84–133 sqm |
+| Average price per sqm | **S$7,272** | **S$7,053** |
+| Average total price (Claude calculation) | S$678,347 | S$692,209 |
+| Flat size | 91–96 sqm | 84–133 sqm |
 
 #### Average Price per Square Meter
 
@@ -831,27 +734,13 @@ Tampines  | ####################################  692,209 SGD
 
 #### AI-Generated Market Analysis
 
-The two price measurements point in opposite directions.
+**Why the two measures point in opposite directions:**
 
-Punggol has a higher average price per square meter, while Tampines has a higher average total apartment price.
+- Punggol is almost all newer 93 sqm flats (Edgedale, Edgefield, Northshore, Sumang). Nearly every sale sits between S$6,300 and S$9,000 per sqm. The highest are Northshore flats on high floors.
+- Tampines mixes two very different markets. Older, larger flats in Simei and Tampines St 11–91 are 100–133 sqm and sell for roughly S$5,300–S$6,600 per sqm. Newer 93 sqm flats on Tampines Ave 12 and St 61 reach S$8,000–S$9,000 per sqm.
+- Tampines' larger flats lower its price per sqm but raise its total price. The older Simei and Tampines St flats pull its per-sqm average down.
 
-**Punggol**
-
-- The returned sample consists predominantly of newer apartments of approximately 93 square meters.
-- Locations include Edgedale, Edgefield, Northshore and Sumang.
-- Nearly every reported sale is between SGD 6,300 and SGD 9,000 per square meter.
-- Some of the highest prices were observed for Northshore apartments on higher floors.
-
-**Tampines**
-
-- The returned sample contains a mixture of older and newer apartments.
-- Older, larger apartments in Simei and other Tampines locations range from approximately 100 to 133 square meters.
-- Older apartments sell for approximately SGD 5,300–6,600 per square meter.
-- Newer apartments of approximately 93 square meters on Tampines Avenue 12 and Street 61 reach approximately SGD 8,000–9,000 per square meter.
-
-Tampines' larger apartments help explain why its average total apartment price is higher despite its lower weighted average price per square meter.
-
-These observations describe the returned sample rather than establishing a definitive explanation for the entire property market.
+The Tampines 50-sale figure (S$7,053) is lower than the 10-sale figure from Example 2 (S$7,619) because the larger sample includes more of the older, cheaper-per-sqm flats. A bigger limit gives a steadier average.
 
 #### Comparison with Example 2
 
@@ -870,7 +759,15 @@ The reported difference is:
 
 The reported 50-transaction average is approximately 7.4% lower than the reported 10-transaction average.
 
-Claude attributed this difference to the inclusion of more older, lower-priced-per-square-meter apartments in the larger sample.
+#### Execution Result Analysis
+
+The same Python function was executed twice with different town parameters.
+
+Claude combined the returned results and generated additional statistical and comparative analysis.
+
+The Python application does not need a dedicated comparison function because Claude orchestrates the individual tool executions.
+
+The observations about apartment sizes and property characteristics describe the returned samples. They do not establish a definitive explanation for the entire property market.
 
 A larger sample can provide a more stable estimate, although its representativeness also depends on transaction selection, property characteristics and the period covered.
 
@@ -906,13 +803,50 @@ A larger sample can provide a more stable estimate, although its representativen
 
 ---
 
-### 7.5. Example 5 – Advanced Real Estate Analysis and Currency Conversion
+### 6.5. Example 5 – Advanced Real Estate Analysis and Currency Conversion
+
+#### Objective
+
+Demonstrate the integration of MCP tool execution, fresh government data retrieval, statistical analysis, external exchange rate information and natural language reporting.
 
 #### User Query
 
 > Call my real-estate MCP tool (get_live_singapore_hdb_prices) right now. Don't reuse any earlier results in this chat.
 >
 > Fetch 4-room flats for Punggol and Tampines with limit 50. Calculate the average, median and range in SGD, convert to EUR with today's SGD/EUR rate, and show the exact date and time (UTC and Singapore) of the fetch.
+
+#### Expected and Reported First MCP Tool Call
+
+```json
+{
+    "town": "PUNGGOL",
+    "flat_type": "4 ROOM",
+    "limit": 50
+}
+```
+
+#### Expected and Reported Second MCP Tool Call
+
+```json
+{
+    "town": "TAMPINES",
+    "flat_type": "4 ROOM",
+    "limit": 50
+}
+```
+
+#### Expected Functionality
+
+- Execute fresh MCP tool calls without reusing earlier results.
+- Retrieve the latest available recorded transactions.
+- Calculate average apartment prices.
+- Calculate median apartment prices.
+- Determine minimum and maximum apartment prices.
+- Calculate average prices per square meter.
+- Retrieve a current SGD/EUR exchange rate from an external source.
+- Convert Singapore Dollar prices into Euros.
+- Report the execution time in UTC and Singapore time.
+- Generate a comparative real estate market analysis.
 
 #### Execution Information
 
@@ -932,27 +866,7 @@ A larger sample can provide a more stable estimate, although its representativen
 | Alternative exchange rate | 0.6754 EUR, Wise |
 | External exchange rate retrieval | Yes |
 
-#### First MCP Tool Call
-
-```json
-{
-    "town": "PUNGGOL",
-    "flat_type": "4 ROOM",
-    "limit": 50
-}
-```
-
-#### Second MCP Tool Call
-
-```json
-{
-    "town": "TAMPINES",
-    "flat_type": "4 ROOM",
-    "limit": 50
-}
-```
-
-#### Claude Desktop Response
+#### Actual Claude Desktop Response
 
 I called your real-estate MCP tool (get_live_singapore_hdb_prices) fresh for both towns, with limit 50 for 4-room flats and no earlier results reused.
 
@@ -1019,6 +933,18 @@ Tampines is about S$13,900 (2.0%) higher on average and about S$33,000 (5.0%) hi
 
 Punggol is higher per sqm because its flats are a uniform 91–96 sqm, while many older Tampines flats are 100–133 sqm.
 
+#### Execution Result Analysis
+
+This example demonstrates how cloud-based artificial intelligence can cooperate with a locally executed MCP server and external information sources to perform complex data retrieval and analysis tasks.
+
+The Python MCP server retrieves real estate transactions and calculates the weighted average price per square meter.
+
+Claude performs additional statistical analysis and retrieves external exchange rate information.
+
+The Python application does not currently return an exact API fetch timestamp. The reported execution time was provided by Claude immediately after the tool calls.
+
+The reported prices and currency conversions are preserved as historical execution results. Their numerical accuracy should be independently verified before use in financial decisions.
+
 #### Distribution of Responsibilities
 
 | Operation | Responsible component |
@@ -1057,13 +983,9 @@ Punggol is higher per sqm because its flats are a uniform 91–96 sqm, while man
 - AI-generated comparative reporting.
 - Integration of multiple information sources.
 
-This example demonstrates how cloud-based artificial intelligence can cooperate with a locally executed MCP server and external information sources to perform complex data retrieval and analysis tasks.
+## 7. Functional Testing and Execution Summary
 
-The Python application does not currently return an exact API fetch timestamp. The reported execution time was provided by Claude immediately after the tool calls.
-
----
-
-### 7.6. Summary of All Example Executions
+### 7.1. Summary of All Example Executions
 
 | Example | Functionality | MCP data calls | Transactions | Web search |
 |---|---|---:|---:|---|
@@ -1074,9 +996,11 @@ The Python application does not currently return an exact API fetch timestamp. T
 | Example 5 | Advanced analysis and currency conversion | 2 | 100 | Yes |
 | Total | | 6 reported data calls | 215 returned records | |
 
-The total transaction count represents records returned across the example executions. Some transactions appear in multiple examples, so this is not a count of unique property transactions.
+The total transaction count represents records returned across the example executions.
 
-### 7.7. Summary of Functional Test Results
+Some transactions appear in multiple examples, so this is not a count of unique property transactions.
+
+### 7.2. Summary of Functional Test Results
 
 | Test ID | Test scenario | Expected behavior | Reported result |
 |---|---|---|---|
@@ -1102,13 +1026,20 @@ The total transaction count represents records returned across the example execu
 | FT20 | Time zone reporting | UTC and Singapore times are reported | PASS |
 | FT21 | Exact API fetch timestamp | Server-generated timestamp is returned | NOT IMPLEMENTED |
 
-The PASS statuses represent observed functionality according to the reported manual execution results.
+### 7.3. Test Result Interpretation
 
-OUTPUT OBSERVED indicates that a numerical result was produced, but its accuracy has not been independently verified.
+| Status | Number of scenarios | Meaning |
+|---|---:|---|
+| PASS | 13 | Expected functionality was reported during manual execution |
+| OUTPUT OBSERVED | 7 | Numerical output was produced, but its accuracy requires verification |
+| NOT IMPLEMENTED | 1 | Functionality is not currently implemented |
+| Total | 21 | Documented functional test scenarios |
+
+The PASS statuses represent observed functionality according to the reported manual execution results.
 
 These results do not represent a completed automated test suite.
 
-### 7.8. Overall Execution Result
+### 7.4. Overall Execution Result
 
 ```mermaid
 flowchart TD
@@ -1127,7 +1058,20 @@ flowchart TD
     L --> N[Final Report]
 ```
 
-The reported executions demonstrate the integration of cloud-based artificial intelligence, local MCP server execution, automatic tool discovery, JSON-RPC communication, dynamic Python parameter passing, asynchronous REST API integration, numerical data processing, multiple tool call orchestration and natural language report generation.
+The reported executions demonstrate the integration of:
+
+- Cloud-based artificial intelligence.
+- Local MCP server execution.
+- Automatic tool discovery.
+- JSON-RPC communication.
+- Dynamic Python parameter passing.
+- Asynchronous REST API integration.
+- Government database retrieval.
+- Numerical data processing.
+- Multiple tool call orchestration.
+- Statistical analysis.
+- Currency conversion.
+- Natural language report generation.
 
 All execution results represent historical examples from 17 December 2026.
 
@@ -2221,7 +2165,7 @@ The application extracts transaction records from the returned JSON:
 records = data.get("result", {}).get("records", [])
 ```
 
-The Python application processes the records and calculates the requested real estate information.
+The application processes the records and calculates the requested real estate information.
 
 ## 13. Role of uv
 
@@ -2607,9 +2551,9 @@ Verify that:
 
 Execute the example queries through Claude Desktop and verify that the complete workflow operates correctly.
 
-The five example queries in Section 6 can be used as manual functional and end-to-end test scenarios.
+The five example queries and their reported execution results are documented together in Section 6.
 
-Their reported execution results are documented in Section 7.
+The consolidated functional testing results are documented in Section 7.
 
 The proposed testing strategy includes additional test scenarios that have not yet been executed or automated.
 
