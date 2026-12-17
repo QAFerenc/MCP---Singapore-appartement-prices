@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "real-estate": {
+            "command": "cmd.exe",
+            "args": [
+                "/d",
+                "/c",
+                "uv --directory \"%USERPROFILE%\\projects\\Singapore-HDB-MCP-Agent\" run --with mcp real_estate_mcp.py"
+            ]
+        }
+    }
+}
