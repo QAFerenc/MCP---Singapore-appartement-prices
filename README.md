@@ -5,11 +5,11 @@ Try it as :
 
 1. Replace directory names with your local ones in file claude_desktop_config.json
 2. Start the MCP server as
+   
+    uv --directory "%USERPROFILE%\MCP" run --with mcp real_estate_mcp.py
 
-    uv --directory "%USERPROFILE%\Downloads" run --with mcp real_estate_mcp.py
-
-3. Start Claude Desktop
-4. Run a query from Singapore real time appartment database.
+4. Start Claude Desktop
+5. Run a query from Singapore real time appartment database.
 
 An example query :
 
