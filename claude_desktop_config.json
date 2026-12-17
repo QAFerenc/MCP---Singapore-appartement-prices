@@ -5,7 +5,7 @@
             "args": [
                 "/d",
                 "/c",
-                "uv --directory \"%USERPROFILE%\\projects\\Singapore-HDB-MCP-Agent\" run --with mcp real_estate_mcp.py"
+                "uv --directory \"%USERPROFILE%\\MCP\" run --with mcp real_estate_mcp.py"
             ]
         }
     }
